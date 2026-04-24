@@ -52,18 +52,7 @@ class _LoginPageState extends State<LoginPage>
     super.dispose();
   }
 
-  // Future<void> _loadSavedCredentials() async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   final remember = prefs.getBool('remember_me') ?? false;
-  //   if (remember) {
-  //     setState(() {
-  //       _rememberMe = true;
-  //       _usernameController.text = prefs.getString('saved_username') ?? '';
-  //       _passwordController.text = prefs.getString('saved_password') ?? '';
-  //     });
-  //   }
-  // }
-
+  
   // code for the automatically to the homepage
 Future<void> _loadSavedCredentials() async {
   final prefs = await SharedPreferences.getInstance();

@@ -26,6 +26,7 @@ class FinalHomePage extends StatefulWidget {
   final List<dynamic> badapatradata;
   final Map<String, dynamic>? displayHeading;
   final List<dynamic> gallery; 
+ 
 
 
   const FinalHomePage({
@@ -345,6 +346,8 @@ void _handleBroadcastEvent(dynamic data) {
     context,
     MaterialPageRoute(
       fullscreenDialog: true,
+
+      
       builder: (_) => HtmlBroadcastPage(
         duration: duration,
         orgId: widget.orgid,
@@ -417,7 +420,7 @@ void _handleBroadcastEvent(dynamic data) {
   //     setState(() => _searchCode = _searchController.text.trim());
 
 
-  // English नम्बरलाई नेपालीमा बदल्नको लागि Helper Function
+ 
   String _toNepaliNumber(String input) {
     const englishDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
     const nepaliDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
@@ -436,7 +439,7 @@ void _handleBroadcastEvent(dynamic data) {
       return;
     }
 
-    // टाइप गरेको कोड हाम्रो badapatradata मा छ कि छैन भनेर चेक गर्ने
+   
     bool codeExists = false;
     String nepaliCode = _toNepaliNumber(typedCode);
 
@@ -452,10 +455,8 @@ void _handleBroadcastEvent(dynamic data) {
     }
 
     if (codeExists) {
-      // यदि कोड सही छ भने मात्र Search गर्ने
       setState(() => _searchCode = typedCode);
     } else {
-      // यदि कोड गलत छ (सर्भिस छैन) भने: Search Bar Clear गर्ने र Scroll कन्टिन्यु गर्ने
       _searchController.clear();
       setState(() => _searchCode = "");
       

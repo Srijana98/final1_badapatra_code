@@ -30,11 +30,33 @@ class _HtmlBroadcastPageState extends State<HtmlBroadcastPage> {
     print("🎨 Duration: ${widget.duration}");
     print("🎨 OrgId: ${widget.orgId}");
 
+// added code for the full screen of the national anthem since modal_header is ignored by the flutter webview instead of changing in the backend I have write the HTML code here.
+String cleanedContent = widget.htmlContent 
+    .replaceAll(RegExp(r'<div class="modal-header">.*?</div>', dotAll: true), '')
+    .trim();
+
+
+String fullHtml = '''<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: black; }
+    iframe { width: 100vw !important; height: 100vh !important; border: none !important; }
+  </style>
+</head>
+<body>
+  $cleanedContent
+</body>
+</html>''';
+
 
     _webViewController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.black)                             
-      ..loadHtmlString(widget.htmlContent);
+      //..loadHtmlString(widget.htmlContent);
+       ..loadHtmlString(fullHtml); 
 
       // added code
    if (Platform.isAndroid) {

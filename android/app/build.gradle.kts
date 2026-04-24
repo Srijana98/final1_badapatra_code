@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.nagarikbadapatra"
+    namespace = "com.example.nagarikbadapatra" 
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,7 +20,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.nagarikbadapatra"
-        minSdk = flutter.minSdkVersion
+           minSdk = 24 
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
